@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 3 – Letters 1–15</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#1A2744;--teal:#0D7E74;--teal-lt:#12A091;--teal-bg:#EBF6F5;--gold:#E8A020;--gold-bg:#FEF3E0;--white:#FFFFFF;--ink:#1A2744;--muted:#6B7590;--border:#E4E1DA;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html,body{width:100%;font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:var(--ink);}
+  .hero{background:var(--navy);padding:22px 28px 18px;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1px);background-size:26px 26px;pointer-events:none;}
+  .hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));}
+  .hero-inner{position:relative;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .hero-back{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;color:rgba(255,255,255,.8);font-size:.76rem;font-weight:700;padding:7px 14px;text-decoration:none;display:flex;align-items:center;gap:5px;flex-shrink:0;min-height:44px;}
+  .hero-back:hover{background:rgba(255,255,255,.18);}
+  .hero-text{flex:1;min-width:140px;}
+  .hero-eyebrow{font-size:.62rem;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal-lt);margin-bottom:3px;}
+  .hero-title{font-size:clamp(1.1rem,3vw,1.7rem);font-weight:800;color:#fff;line-height:1.2;}
+  .hero-title span{color:var(--gold);}
+  .hero-sub{font-family:'Noto Sans Gurmukhi',sans-serif;font-size:.85rem;color:rgba(255,255,255,.45);margin-top:2px;}
+  .hero-pills{display:flex;gap:7px;flex-wrap:wrap;}
+  .hero-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:4px 11px;font-size:.68rem;font-weight:600;color:rgba(255,255,255,.75);}
+  .tabs-bar{background:#fff;border-bottom:2px solid var(--border);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 20px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+  .tabs-bar::-webkit-scrollbar{display:none;}
+  .tab-btn{flex-shrink:0;padding:13px 18px 11px;border:none;background:transparent;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:.83rem;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;transition:color .2s,border-color .2s;display:flex;align-items:center;gap:5px;white-space:nowrap;min-height:44px;}
+  .tab-btn:hover{color:var(--teal);} .tab-btn.active{color:var(--teal);border-bottom-color:var(--teal);}
+  .panel{display:none;padding:24px 28px 52px;background:#fff;} .panel.active{display:block;}
+  .intro-banner{background:linear-gradient(135deg,var(--teal),#0a5855);border-radius:14px;padding:18px 22px;color:#fff;margin-bottom:18px;position:relative;overflow:hidden;}
+  .intro-banner h2{font-size:1rem;font-weight:800;margin-bottom:4px;}
+  .intro-banner p{font-size:.83rem;color:rgba(255,255,255,.82);line-height:1.6;}
+  .letters-row{display:flex;gap:7px;margin-bottom:8px;}
+  .letter-card{flex:1;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:10px 5px 9px;text-align:center;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s;min-width:0;position:relative;overflow:hidden;}
+  .letter-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal-lt));border-radius:12px 12px 0 0;}
+  .letter-card:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:0 5px 16px rgba(13,126,116,.12);}
+  .lc-num{font-size:.6rem;color:var(--muted);font-weight:700;margin-bottom:2px;}
+  .lc-letter{font-family:'Noto Sans Gurmukhi',sans-serif;font-size:2rem;font-weight:700;color:var(--teal);line-height:1.1;display:block;}
+  .lc-name{font-size:.66rem;font-weight:700;color:var(--ink);margin-top:4px;}
+  .lc-sound{font-size:.6rem;color:var(--muted);margin-top:1px;}
+  .lc-hear{margin-top:7px;width:100%;padding:7px 2px;background:var(--teal-bg);border:1.5px solid var(--teal);border-radius:20px;color:var(--teal);font-size:.7rem;font-weight:700;cursor:pointer;transition:background .2s;min-height:34px;}
+  .lc-hear:hover,.lc-hear.playing{background:var(--teal);color:#fff;}
+  .tippi-box{background:var(--gold-bg);border:1.5px solid var(--gold);border-radius:11px;padding:11px 14px;margin-bottom:18px;}
+  .tippi-box h3{font-size:.8rem;font-weight:800;color:var(--gold);margin-bottom:4px;}
+  .tippi-box>p{font-size:.78rem;color:#7A5000;line-height:1.5;margin-bottom:7px;}
+  .tippi-box .marks{display:flex;gap:7px;flex-wrap:wrap;}
+  .tippi-mark{background:#fff;border:1px solid var(--gold);border-radius:8px;padding:7px 11px;display:flex;align-items:center;gap:9px;flex:1;min-width:150px;}
+  .tippi-mark .gur{font-family:'Noto Sans Gurmukhi',sans-serif;font-size:1.3rem;color:var(--teal);font-weight:700;flex-shrink:0;}
+  .tippi-mark .desc{font-size:.76rem;color:#7A5000;line-height:1.5;}
+  .words-section-title{font-size:.7rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:18px 0 10px;border-top:1px solid var(--border);padding-top:14px;}
+  .words-section-title:first-of-type{border-top:none;margin-top:0;padding-top:0;}
+  .words-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:14px;}
+  .word-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:16px 14px;display:flex;flex-direction:column;gap:5px;transition:border-color .2s,transform .2s,box-shadow .2s;position:relative;overflow:hidden;}
+  .word-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal-lt));border-radius:14px 14px 0 0;}
+  .word-card:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 6px 18px rgba(13,126,116,.1);}
+  .wc-gurmukhi{font-family:'Noto Sans Gurmukhi',sans-serif;font-size:1.9rem;font-weight:700;color:var(--teal);line-height:1.1;}
+  .wc-roman{font-size:.75rem;font-weight:700;color:var(--muted);}
+  .wc-english{font-size:.88rem;font-weight:700;color:var(--ink);}
+  .wc-hear{margin-top:5px;background:var(--teal-bg);border:1.5px solid var(--teal);border-radius:20px;color:var(--teal);font-size:.74rem;font-weight:700;padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:background .2s;width:fit-content;min-height:38px;}
+  .wc-hear:hover,.wc-hear.playing{background:var(--teal);color:#fff;}
+  .toggle-btn{display:block;margin:10px auto 0;background:transparent;border:1.5px solid var(--teal);border-radius:20px;color:var(--teal);font-size:.78rem;font-weight:700;padding:8px 20px;cursor:pointer;transition:background .2s;}
+  .toggle-btn:hover{background:var(--teal-bg);}
+  .game-overview{display:block;} .game-screen{display:none;} .game-screen.active{display:block;}
+  .game-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:22px;}
+  .game-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:18px 14px;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s;position:relative;overflow:hidden;text-align:center;}
+  .game-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:14px 14px 0 0;}
+  .game-card.g1::before{background:linear-gradient(90deg,#C2185B,#F06292);}
+  .game-card.g3::before{background:linear-gradient(90deg,var(--teal),var(--teal-lt));}
+  .game-card.g4::before{background:linear-gradient(90deg,var(--gold),#FFD54F);}
+  .game-card:hover{transform:translateY(-3px);box-shadow:0 7px 20px rgba(0,0,0,.1);}
+  .game-card.g1:hover{border-color:#C2185B;} .game-card.g3:hover{border-color:var(--teal);} .game-card.g4:hover{border-color:var(--gold);}
+  .gc-emoji{font-size:2.2rem;margin-bottom:7px;display:block;}
+  .gc-title{font-size:.9rem;font-weight:800;color:var(--ink);margin-bottom:4px;}
+  .gc-desc{font-size:.78rem;color:var(--muted);line-height:1.5;}
+  .gc-play{margin-top:11px;display:inline-block;padding:6px 16px;border-radius:20px;font-size:.74rem;font-weight:700;color:#fff;}
+  .game-card.g1 .gc-play{background:#C2185B;} .game-card.g3 .gc-play{background:var(--teal);} .game-card.g4 .gc-play{background:var(--gold);color:var(--ink);}
+  .back-btn{display:inline-flex;align-items:center;gap:6px;background:var(--teal-bg);border:1.5px solid var(--teal);border-radius:20px;color:var(--teal);font-size:.78rem;font-weight:700;padding:8px 16px;cursor:pointer;margin-bottom:16px;transition:background .2s;min-height:44px;}
+  .back-btn:hover{background:var(--teal);color:#fff;}
+  .game-intro{border-radius:14px;padding:16px 20px;color:#fff;margin-bottom:16px;}
+  .game-intro h2{font-size:.95rem;font-weight:800;margin-bottom:3px;}
+  .game-intro p{font-size:.8rem;opacity:.85;line-height:1.5;}
+  .game-score-bar{background:#fff;border:1.5px solid var(--border);border-radius:11px;padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:11px;flex-wrap:wrap;}
+  .gsb-label{font-size:.7rem;font-weight:700;color:var(--muted);}
+  .gsb-prog{flex:1;background:#EEE;border-radius:10px;height:8px;min-width:50px;overflow:hidden;}
+  .gsb-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-lt));border-radius:10px;transition:width .4s;}
+  .gsb-stats{display:flex;gap:9px;}
+  .gsb-correct{font-weight:800;color:#2E7D32;font-size:.82rem;} .gsb-wrong{font-weight:800;color:#C62828;font-size:.82rem;} .gsb-qnum{font-size:.7rem;color:var(--muted);font-weight:600;}
+  .q-area{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:18px;text-align:center;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+  .q-listen-label{font-size:.62rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+  .q-word{font-size:1.5rem;font-weight:800;color:var(--navy);margin-bottom:11px;}
+  .speak-btn{color:#fff;border:none;border-radius:30px;padding:10px 20px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:transform .2s;min-height:44px;}
+  .speak-btn:hover{transform:translateY(-2px);} .speak-btn.speaking{animation:pulse .6s infinite alternate;}
+  @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.04)}}
+  .choice-row{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap;}
+  .choice-btn{flex:1;min-width:55px;background:#fff;border:2.5px solid var(--border);border-radius:11px;padding:10px 3px;font-family:'Noto Sans Gurmukhi',sans-serif;font-size:1.6rem;font-weight:700;color:var(--teal);cursor:pointer;text-align:center;transition:all .2s;min-height:64px;display:flex;align-items:center;justify-content:center;}
+  .choice-btn:hover:not(:disabled){border-color:var(--teal);background:var(--teal-bg);transform:scale(1.04);}
+  .choice-btn:disabled{cursor:default;}
+  .choice-btn.correct{background:#E0F7F5;border-color:var(--teal);animation:popIn .3s ease;}
+  .choice-btn.wrong{background:#FFEBEE;border-color:#E57373;color:#C62828;animation:shake .4s ease;}
+  @keyframes popIn{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .g-feedback{text-align:center;padding:9px 12px;border-radius:11px;font-weight:700;font-size:.85rem;margin-bottom:11px;display:none;}
+  .g-feedback.show{display:block;animation:popIn .3s ease;}
+  .g-feedback.correct{background:#E0F7F5;color:#005f5a;} .g-feedback.wrong{background:#FFEBEE;color:#C62828;}
+  .end-screen{display:none;text-align:center;background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:28px 18px;box-shadow:0 2px 10px rgba(0,0,0,.07);}
+  .end-screen.show{display:block;animation:popIn .4s ease;}
+  .end-trophy{font-size:2.8rem;margin-bottom:7px;} .end-title{font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:4px;}
+  .end-score{font-size:.88rem;color:var(--muted);font-weight:600;margin-bottom:18px;}
+  .end-score span{color:var(--teal);font-weight:800;font-size:1rem;}
+  .play-again{background:linear-gradient(135deg,var(--teal),var(--teal-lt));color:#fff;border:none;border-radius:30px;padding:11px 26px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(13,126,116,.3);transition:transform .2s;min-height:44px;}
+  .play-again:hover{transform:translateY(-2px);}
+  .pop-bubble{position:absolute;width:66px;height:66px;border-radius:50%;background:#fff;border:3px solid var(--teal);display:flex;align-items:center;justify-content:center;font-family:'Noto Sans Gurmukhi',sans-serif;font-size:1.7rem;font-weight:700;color:var(--teal);cursor:pointer;transition:transform .15s;box-shadow:0 4px 10px rgba(13,126,116,.15);user-select:none;}
+  .pop-bubble:hover{transform:scale(1.1);}
+  .pop-bubble.popped-correct{background:var(--teal);color:#fff;transform:scale(1.3);pointer-events:none;}
+  .pop-bubble.popped-wrong{background:#FFEBEE;border-color:#E57373;color:#C62828;animation:shake .4s ease;pointer-events:none;}
+  .seq-slot{width:48px;height:48px;border-radius:11px;border:2px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans Gurmukhi',sans-serif;font-size:1.4rem;font-weight:700;color:var(--teal);}
+  .seq-slot.filled{border-color:var(--teal);background:var(--teal-bg);} .seq-slot.correct{border-color:var(--teal);background:#E0F7F5;} .seq-slot.wrong{border-color:#E57373;background:#FFEBEE;color:#C62828;}
+  @media(max-width:768px){
+    .hero{padding:16px 16px 14px;} .panel{padding:18px 16px 46px;}
+    .tabs-bar{padding:0 8px;} .tab-btn{padding:11px 12px 9px;font-size:.8rem;}
+    .lc-letter{font-size:1.7rem;} .words-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));}
+    .tippi-box .marks{flex-direction:column;}
+  }
+  @media(max-width:560px){
+    .hero{padding:14px 12px 12px;} .hero-sub,.hero-pills{display:none;}
+    .panel{padding:14px 10px 44px;} .tabs-bar{padding:0 3px;}
+    .tab-btn{padding:10px 8px 8px;font-size:.72rem;gap:3px;}
+    .letters-row{gap:4px;} .letter-card{padding:9px 3px 7px;border-radius:10px;}
+    .lc-letter{font-size:1.5rem;} .lc-name{font-size:.58rem;} .lc-sound{font-size:.55rem;}
+    .lc-hear{font-size:.6rem;padding:5px 1px;min-height:30px;margin-top:4px;}
+    .words-grid{grid-template-columns:1fr 1fr;gap:9px;}
+    .wc-gurmukhi{font-size:1.6rem;} .wc-english{font-size:.82rem;}
+    .tippi-box{padding:10px;} .tippi-box .marks{flex-direction:column;} .tippi-mark{min-width:unset;}
+    .choice-btn{font-size:1.4rem;padding:9px 2px;min-height:56px;}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <a href="index.html" class="hero-back">← Home</a>
+    <div class="hero-text">
+      <div class="hero-eyebrow"><span id="heroName">Student Singh</span> · Punjabi</div>
+      <div class="hero-title">Unit 3 — <span>Letters 1–15</span></div>
+      <div class="hero-sub">+ ਚ ਛ ਜ ਝ ਞ</div>
+    </div>
+    <div class="hero-pills">
+      <span class="hero-pill">🔤 15 Letters</span>
+      <span class="hero-pill">📝 12 Words</span>
+      <span class="hero-pill">🎮 3 Games</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs-bar">
+  <button class="tab-btn active" onclick="showTab('letters',this)">🔤 Letters</button>
+  <button class="tab-btn" onclick="showTab('words',this)">📝 Mukta Words</button>
+  <button class="tab-btn" onclick="showTab('game',this)">🎮 Games</button>
+</nav>
+
+<!-- LETTERS -->
+<div id="tab-letters" class="panel active">
+  <div class="intro-banner">
+    <h2>Unit 3 — Letters 1–15 🎉</h2>
+    <p>Tap 🔊 on any card to hear the letter name and sound!</p>
+  </div>
+  <div class="letters-row">
+    <div class="letter-card">
+      <div class="lc-num">1</div>
+      <span class="lc-letter">ੳ</span>
+      <div class="lc-name">Ura</div>
+      <div class="lc-sound">oo</div>
+      <button class="lc-hear" onclick="playAudio('audio/alphabets/Ura.m4a',this)">🔊</button>
+    </div>
+    <div class="letter-card">
+      <div class="lc-num">2</div>
+      <span class="lc-letter">ਅ</span>
+      <div class="lc-name">Airaa</div>
+      <div class="lc-sound">a</div>
+      <button class="lc-hear" onclick="playAudio('audio/alphabets/Airaa.m4a',this)">🔊</button>
+    </div>
+    <div class="letter-card">
+      <div class="lc-num">3</div>
+      <span class="lc-letter">ੲ</span>
+      <div class="lc-name">Iree</div>
+      <div class="lc-sound">ee</div>
+      <button class="lc-hear" onclick="playAudio('audio/alphabets/Iree.m4a',this)">🔊</button>
+    </div>
+    <div class="letter-card">
+      <div class="lc-num">4</div>
+      <span class="lc-letter">ਸ</span>
+      <div class="lc-name">Sassa</div>
+      <div class="lc-sound">s</div>
+      <button class="lc-hear" onclick="playAudio('audio/alphabets/Sassa.m4a',this)">🔊</button>
+    </div>
+    <div class="letter-card">
+      <div class="lc-num">5</div>
+      <span class="lc-letter">ਹ</span>
+      <div class="lc-name">Hahaa</div>
+      <div class="lc-sound">h</div>
+      <button class="lc-hear" onclick="playAudio('audio/alphabets/Hahaa.m4a',this)">🔊</button>
+    </div>
+  </div>
+  <div class="letters-row">
+    <div class="letter-card">
+      <div class="lc-num">6</div>
+      <span class="lc-letter">ਕ</span>
+      <div class="lc-name">Kakka</div>
+      <div class="lc-sound">k</div>
+      <button class="lc-hear" onclick="playAudio('audio/alphabets/Kakka.m4a',this)">🔊</button>
+    </div>
+    <div class="letter-card">
+      <div class="lc-num">7</div>
+      <span class="lc-letter">ਖ</span>
+      <div class="lc-name">Khakhkha</div>
+      <div class="lc-sound">kh</div>
+      <button class="lc-hear" onclick="playAudio('audio/alphabets/Khakhkha.m4a',this)">🔊</button>
+    </div>
+    <div class="letter-card">
+      <div class="lc-num">8</div>
+      <span class="lc-letter">ਗ</span>
+      <div class="lc-name">Gagga</div>
+      <div class="lc-sound">g</div>
+      <button class="lc-hear" onclick="playAudio('audio/alphabets/Gagga.m4a',this)">🔊</button>
+    </div>
+    <div class="letter-card">
+      <div class="lc-num">9</div>
+      <span class="lc-letter">ਘ</span>
+      <div class="lc-name">Ghagha</div>
+      <div class="lc-sound">gh</div>
+      <button class="lc-hear" onclick="playAudio('audio/alphabets/Ghagha.m4a',this)">🔊</button>
+    </div>
+    <div class="letter-card">
+      <div class="lc-num">10</div>
+      <span class="lc-letter">ਙ</span>
+      <div class="lc-name">Nganga</div>
+      <div class="lc-sound">ng</div>
+      <button class="lc-hear" onclick="playAudio('audio/alphabets/Nganga.m4a',this)">🔊</button>
+    </div>
+  </div>
+  <div class="letters-row">
+    <div class="letter-card">
+      <div class="lc-num">11</div>
+      <span class="lc-letter">ਚ</span>
+      <div class="lc-name">Chacha</div>
+      <div class="lc-sound">ch</div>
+      <button class="lc-hear" onclick="playAudio('audio/alphabets/Chacha.m4a',this)">🔊</button>
+    </div>
+    <div class="letter-card">
+      <div class="lc-num">12</div>
+      <span class="lc-letter">ਛ</span>
+      <div class="lc-name">Chhachha</div>
+      <div class="lc-sound">chh</div>
+      <button class="lc-hear" onclick="playAudio('audio/alphabets/Chhachha.m4a',this)">🔊</button>
+    </div>
+    <div class="letter-card">
+      <div class="lc-num">13</div>
+      <span class="lc-letter">ਜ</span>
+      <div class="lc-name">Jajja</div>
+      <div class="lc-sound">j</div>
+      <button class="lc-hear" onclick="playAudio('audio/alphabets/Jajja.m4a',this)">🔊</button>
+    </div>
+    <div class="letter-card">
+      <div class="lc-num">14</div>
+      <span class="lc-letter">ਝ</span>
+      <div class="lc-name">Jhajha</div>
+      <div class="lc-sound">jh</div>
+      <button class="lc-hear" onclick="playAudio('audio/alphabets/Jhajha.m4a',this)">🔊</button>
+    </div>
+    <div class="letter-card">
+      <div class="lc-num">15</div>
+      <span class="lc-letter">ਞ</span>
+      <div class="lc-name">Nyanya</div>
+      <div class="lc-sound">ny</div>
+      <button class="lc-hear" onclick="playAudio('audio/alphabets/Nyanya.m4a',this)">🔊</button>
+    </div>
+  </div>
+</div>
+
+<!-- MUKTA WORDS -->
+<div id="tab-words" class="panel">
+  <div class="tippi-box">
+    <h3>🪄 Two Magic Marks to Know</h3>
+    <p>Some words below wear special marks. Spot them sitting on top of letters!</p>
+    <div class="marks">
+      <div class="tippi-mark"><span class="gur">ੰ</span><div class="desc"><strong>Tippi</strong> — hum through your nose like <em>"si<u>ng</u>"</em></div></div>
+      <div class="tippi-mark"><span class="gur">ੱ</span><div class="desc"><strong>Adhak</strong> — give the next sound an extra bounce like <em>"bu<u>tt</u>er"</em></div></div>
+    </div>
+  </div>
+  <div class="words-grid">
+    <div class="word-card">
+      <div class="wc-gurmukhi">ਹੱਸ</div>
+      <div class="wc-roman">Hass</div>
+      <div class="wc-english">Laugh</div>
+      <button class="wc-hear" onclick="playAudio('audio/muktawords/hass1.m4a',this)">🔊 Hear word</button>
+    </div>
+    <div class="word-card">
+      <div class="wc-gurmukhi">ਹੰਸ</div>
+      <div class="wc-roman">Hans</div>
+      <div class="wc-english">Swan</div>
+      <button class="wc-hear" onclick="playAudio('audio/muktawords/hans1.m4a',this)">🔊 Hear word</button>
+    </div>
+    <div class="word-card">
+      <div class="wc-gurmukhi">ਸੱਸ</div>
+      <div class="wc-roman">Sass</div>
+      <div class="wc-english">Mother-in-law</div>
+      <button class="wc-hear" onclick="playAudio('audio/muktawords/sass1.m4a',this)">🔊 Hear word</button>
+    </div>
+    <div class="word-card">
+      <div class="wc-gurmukhi">ਅਗ</div>
+      <div class="wc-roman">Ag</div>
+      <div class="wc-english">Fire</div>
+      <button class="wc-hear" onclick="playAudio('audio/muktawords/ag2.m4a',this)">🔊 Hear word</button>
+    </div>
+    <div class="word-card">
+      <div class="wc-gurmukhi">ਅਖ</div>
+      <div class="wc-roman">Akh</div>
+      <div class="wc-english">Eye</div>
+      <button class="wc-hear" onclick="playAudio('audio/muktawords/akh2.m4a',this)">🔊 Hear word</button>
+    </div>
+    <div class="word-card">
+      <div class="wc-gurmukhi">ਹਕ</div>
+      <div class="wc-roman">Hak</div>
+      <div class="wc-english">Right</div>
+      <button class="wc-hear" onclick="playAudio('audio/muktawords/hak2.m4a',this)">🔊 Hear word</button>
+    </div>
+    <div class="word-card">
+      <div class="wc-gurmukhi">ਅਜ</div>
+      <div class="wc-roman">Aj</div>
+      <div class="wc-english">Today</div>
+      <button class="wc-hear" onclick="playAudio('audio/muktawords/aj3.m4a',this)">🔊 Hear word</button>
+    </div>
+    <div class="word-card">
+      <div class="wc-gurmukhi">ਛਕ</div>
+      <div class="wc-roman">Chhak</div>
+      <div class="wc-english">Eat</div>
+      <button class="wc-hear" onclick="playAudio('audio/muktawords/chhak3.m4a',this)">🔊 Hear word</button>
+    </div>
+    <div class="word-card">
+      <div class="wc-gurmukhi">ਸਚ</div>
+      <div class="wc-roman">Sach</div>
+      <div class="wc-english">Truth</div>
+      <button class="wc-hear" onclick="playAudio('audio/muktawords/sach3.m4a',this)">🔊 Hear word</button>
+    </div>
+    <div class="word-card">
+      <div class="wc-gurmukhi">ਜਗ</div>
+      <div class="wc-roman">Jag</div>
+      <div class="wc-english">Jug</div>
+      <button class="wc-hear" onclick="playAudio('audio/muktawords/jag3.m4a',this)">🔊 Hear word</button>
+    </div>
+    <div class="word-card">
+      <div class="wc-gurmukhi">ਝਗ</div>
+      <div class="wc-roman">Jhag</div>
+      <div class="wc-english">Bubbles</div>
+      <button class="wc-hear" onclick="playAudio('audio/muktawords/jhag3.m4a',this)">🔊 Hear word</button>
+    </div>
+    <div class="word-card">
+      <div class="wc-gurmukhi">ਚਖ</div>
+      <div class="wc-roman">Chakh</div>
+      <div class="wc-english">Taste</div>
+      <button class="wc-hear" onclick="playAudio('audio/muktawords/chakh3.m4a',this)">🔊 Hear word</button>
+    </div>
+  </div>
+</div>
+
+<!-- GAMES -->
+<div id="tab-game" class="panel">
+  <div class="game-overview" id="gameOverview">
+    <div class="intro-banner" style="background:linear-gradient(135deg,#1A2744,#2C3E6B);">
+      <h2>🎮 Games — Unit 3</h2>
+      <p>Pick a game and practise your Unit 3 letters!</p>
+    </div>
+    <div class="game-cards-grid">
+      <div class="game-card g1" onclick="launchGame('g1')"><span class="gc-emoji">👂</span><div class="gc-title">Find the Letter</div><div class="gc-desc">Hear the name — tap the correct letter!</div><span class="gc-play">Play →</span></div>
+      <div class="game-card g3" onclick="launchGame('g3')"><span class="gc-emoji">🎯</span><div class="gc-title">Letter Pop</div><div class="gc-desc">Listen and pop the correct floating letter!</div><span class="gc-play">Play →</span></div>
+      <div class="game-card g4" onclick="launchGame('g4')"><span class="gc-emoji">🔁</span><div class="gc-title">Sequence Memory</div><div class="gc-desc">Watch the sequence — tap it back in order!</div><span class="gc-play">Play →</span></div>
+    </div>
+  </div>
+  <div class="game-screen" id="screen-g1">
+    <button class="back-btn" onclick="backToOverview()">← Back to Games</button>
+    <div class="game-intro" style="background:linear-gradient(135deg,#C2185B,#8B0037);"><h2>👂 Find the Letter</h2><p>Listen — tap the correct Gurmukhi letter!</p></div>
+    <div class="game-score-bar"><span class="gsb-label">Progress</span><div class="gsb-prog"><div class="gsb-fill" id="g1Fill" style="width:0%"></div></div><span class="gsb-qnum" id="g1Qnum">0 / 10</span><div class="gsb-stats"><span class="gsb-correct" id="g1Correct">✅ 0</span><span class="gsb-wrong" id="g1Wrong">❌ 0</span></div></div>
+    <div class="q-area"><div class="q-listen-label">👂 Listen and find the letter</div><div class="q-word" id="g1Word">...</div><button class="speak-btn" style="background:linear-gradient(135deg,#C2185B,#8B0037);box-shadow:0 4px 12px rgba(194,24,91,.3);" onclick="g1Speak()">🔊 Hear again</button></div>
+    <div class="g-feedback" id="g1Feedback"></div>
+    <div class="choice-row" id="g1Choices"></div>
+    <div class="end-screen" id="g1End"><div class="end-trophy" id="g1Trophy">🏆</div><div class="end-title" id="g1Title">Well done!</div><div class="end-score" id="g1Score"></div><button class="play-again" onclick="startG1()">🔄 Play Again</button></div>
+  </div>
+  <div class="game-screen" id="screen-g3">
+    <button class="back-btn" onclick="backToOverview()">← Back to Games</button>
+    <div class="game-intro" style="background:linear-gradient(135deg,var(--teal),#0a5855);"><h2>🎯 Letter Pop!</h2><p>Listen — pop the correct floating letter!</p></div>
+    <div class="game-score-bar"><span class="gsb-label">Correct</span><div class="gsb-prog"><div class="gsb-fill" id="g3Fill" style="width:0%"></div></div><span class="gsb-qnum" id="g3Qnum">0 / 10</span><div class="gsb-stats"><span class="gsb-correct" id="g3Correct">✅ 0</span><span class="gsb-wrong" id="g3Wrong">❌ 0</span></div></div>
+    <div class="g-feedback" id="g3Feedback"></div>
+    <div id="g3Arena" style="position:relative;height:340px;background:#F0FAFA;border-radius:14px;border:1.5px solid var(--border);overflow:hidden;margin-bottom:12px;"></div>
+    <div class="end-screen" id="g3End"><div class="end-trophy" id="g3Trophy">🏆</div><div class="end-title" id="g3Title">Well done!</div><div class="end-score" id="g3Score"></div><button class="play-again" onclick="startG3()">🔄 Play Again</button></div>
+  </div>
+  <div class="game-screen" id="screen-g4">
+    <button class="back-btn" onclick="backToOverview()">← Back to Games</button>
+    <div class="game-intro" style="background:linear-gradient(135deg,#B8860B,#8B6508);"><h2>🔁 Sequence Memory</h2><p>Watch and listen — tap back in order!</p></div>
+    <div class="game-score-bar"><span class="gsb-label">Round</span><div class="gsb-prog"><div class="gsb-fill" id="g4Fill" style="width:0%"></div></div><span class="gsb-qnum" id="g4Round">1 / 5</span><div class="gsb-stats"><span class="gsb-correct" id="g4Lives">❤️❤️❤️</span></div></div>
+    <div class="q-area"><div class="q-listen-label" id="g4Phase">Get ready...</div><div id="g4ShowLetter" style="font-family:'Noto Sans Gurmukhi',sans-serif;font-size:5rem;font-weight:700;color:var(--teal);line-height:1;min-height:100px;display:flex;align-items:center;justify-content:center;">-</div></div>
+    <div id="g4TapSlots" style="display:flex;gap:7px;justify-content:center;margin:11px 0;flex-wrap:wrap;min-height:38px;"></div>
+    <div class="g-feedback" id="g4Feedback"></div>
+    <div class="choice-row" id="g4Choices" style="display:none;"></div>
+    <div class="end-screen" id="g4End"><div class="end-trophy" id="g4Trophy">🏆</div><div class="end-title" id="g4Title">Well done!</div><div class="end-score" id="g4Score"></div><button class="play-again" onclick="startG4()">🔄 Play Again</button></div>
+  </div>
+</div>
+
+<script>
+const STUDENT=new URLSearchParams(window.location.search).get('student')||'Student Singh';
+document.getElementById('heroName').textContent=STUDENT;
+const SHEET_URL='https://script.google.com/macros/s/AKfycbxGvSdLbiuHQNMbEeFOiiSd3wtpH8F6O_uQASvNoVskbH1xNl8DCaWRky4-Ygg4ik9R/exec';
+function saveProgress(activity,score,total,details){fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({unit:'Unit 3',activity,score,total,details,student:STUDENT})}).catch(()=>{});}
+window.addEventListener('load',()=>saveProgress('Page Visit',0,0,'Visited Unit 3'));
+let sharedAudio=null,currentAudio=null;
+function playAudio(src,btn){
+  if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;}
+  document.querySelectorAll('.lc-hear.playing,.wc-hear.playing').forEach(b=>{b.classList.remove('playing');b.innerHTML=b.classList.contains('wc-hear')?'🔊 Hear word':'🔊';});
+  const a=new Audio(src);currentAudio=a;btn.classList.add('playing');btn.innerHTML='🔊';
+  a.onended=()=>{btn.classList.remove('playing');btn.innerHTML=btn.classList.contains('wc-hear')?'🔊 Hear word':'🔊';};
+  a.onerror=()=>{btn.classList.remove('playing');btn.innerHTML=btn.classList.contains('wc-hear')?'🔊 Hear word':'🔊';};
+  a.play().catch(()=>{});
+}
+function showTab(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  saveProgress('Tab Visit',0,0,'Opened: '+id);
+  if(id==='game'){document.querySelectorAll('.game-screen').forEach(s=>s.classList.remove('active'));document.getElementById('gameOverview').style.display='block';if(sharedAudio){sharedAudio.pause();sharedAudio.currentTime=0;}}
+}
+function toggleWords(btn){
+  const h=document.getElementById('wordsHidden');
+  if(!h)return;
+  const open=h.style.display!=='none';
+  h.style.display=open?'none':'block';
+  btn.textContent=open?'Show all words ▼':'Show less ▲';
+}
+const GAME_LETTERS=[
+  { g:'ੳ', name:'Ura', audio:'audio/alphabets/Ura.m4a' },
+  { g:'ਅ', name:'Airaa', audio:'audio/alphabets/Airaa.m4a' },
+  { g:'ੲ', name:'Iree', audio:'audio/alphabets/Iree.m4a' },
+  { g:'ਸ', name:'Sassa', audio:'audio/alphabets/Sassa.m4a' },
+  { g:'ਹ', name:'Hahaa', audio:'audio/alphabets/Hahaa.m4a' },
+  { g:'ਕ', name:'Kakka', audio:'audio/alphabets/Kakka.m4a' },
+  { g:'ਖ', name:'Khakhkha', audio:'audio/alphabets/Khakhkha.m4a' },
+  { g:'ਗ', name:'Gagga', audio:'audio/alphabets/Gagga.m4a' },
+  { g:'ਘ', name:'Ghagha', audio:'audio/alphabets/Ghagha.m4a' },
+  { g:'ਙ', name:'Nganga', audio:'audio/alphabets/Nganga.m4a' },
+  { g:'ਚ', name:'Chacha', audio:'audio/alphabets/Chacha.m4a' },
+  { g:'ਛ', name:'Chhachha', audio:'audio/alphabets/Chhachha.m4a' },
+  { g:'ਜ', name:'Jajja', audio:'audio/alphabets/Jajja.m4a' },
+  { g:'ਝ', name:'Jhajha', audio:'audio/alphabets/Jhajha.m4a' },
+  { g:'ਞ', name:'Nyanya', audio:'audio/alphabets/Nyanya.m4a' }
+];
+function shuffle(arr){return[...arr].sort(()=>Math.random()-.5);}
+function playSound(src){if(sharedAudio){sharedAudio.pause();sharedAudio.currentTime=0;}const a=new Audio(src);sharedAudio=a;a.play().catch(()=>{});}
+function launchGame(id){document.getElementById('gameOverview').style.display='none';document.querySelectorAll('.game-screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen-'+id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(id==='g1')startG1();if(id==='g3')startG3();if(id==='g4')startG4();}
+function backToOverview(){if(sharedAudio){sharedAudio.pause();sharedAudio.currentTime=0;}g3Active=false;document.getElementById('g3Arena').querySelectorAll('.pop-bubble').forEach(b=>b.remove());document.querySelectorAll('.game-screen').forEach(s=>s.classList.remove('active'));document.getElementById('gameOverview').style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
+let g1Queue=[],g1Current=null,g1Correct=0,g1Wrong=0,g1Answered=0;
+function startG1(){g1Queue=shuffle([...GAME_LETTERS,...GAME_LETTERS]);g1Correct=0;g1Wrong=0;g1Answered=0;document.getElementById('g1End').classList.remove('show');document.getElementById('g1Feedback').classList.remove('show');document.getElementById('g1Correct').textContent='✅ 0';document.getElementById('g1Wrong').textContent='❌ 0';document.getElementById('g1Fill').style.width='0%';document.getElementById('g1Qnum').textContent='0 / 10';const row=document.getElementById('g1Choices');row.innerHTML='';GAME_LETTERS.forEach(l=>{const b=document.createElement('button');b.className='choice-btn';b.textContent=l.g;b.dataset.g=l.g;b.onclick=()=>g1Answer(b);row.appendChild(b);});g1Next();}
+function g1Next(){if(g1Queue.length===0){g1End();return;}g1Current=g1Queue.pop();document.getElementById('g1Word').textContent=g1Current.name;document.getElementById('g1Feedback').classList.remove('show');document.querySelectorAll('#g1Choices .choice-btn').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');});setTimeout(()=>playSound(g1Current.audio),400);}
+function g1Speak(){if(g1Current)playSound(g1Current.audio);}
+function g1Answer(btn){document.querySelectorAll('#g1Choices .choice-btn').forEach(b=>b.disabled=true);g1Answered++;const ok=btn.dataset.g===g1Current.g;const fb=document.getElementById('g1Feedback');if(ok){btn.classList.add('correct');g1Correct++;fb.textContent=`🎉 ਸ਼ਾਬਾਸ਼! ${g1Current.name} = ${g1Current.g}`;fb.className='g-feedback show correct';document.getElementById('g1Correct').textContent='✅ '+g1Correct;setTimeout(g1Next,1200);}else{btn.classList.add('wrong');g1Wrong++;document.querySelectorAll('#g1Choices .choice-btn').forEach(b=>{if(b.dataset.g===g1Current.g)b.classList.add('correct');});fb.textContent=`❌ ${g1Current.name} is ${g1Current.g} — try again!`;fb.className='g-feedback show wrong';document.getElementById('g1Wrong').textContent='❌ '+g1Wrong;setTimeout(g1Next,1800);}const pct=Math.round((g1Answered/10)*100);document.getElementById('g1Fill').style.width=pct+'%';document.getElementById('g1Qnum').textContent=g1Answered+' / 10';}
+function g1End(){document.getElementById('g1Feedback').classList.remove('show');const pct=Math.round((g1Correct/10)*100);document.getElementById('g1Trophy').textContent=pct===100?'🏆':pct>=70?'🌟':'💪';document.getElementById('g1Title').textContent=pct===100?'Perfect! ਸ਼ਾਬਾਸ਼!':pct>=70?'Great work!':'Keep practising!';document.getElementById('g1Score').innerHTML=`You got <span>${g1Correct} / 10</span> correct!`;document.getElementById('g1End').classList.add('show');saveProgress('Game 1: Find the Letter',g1Correct,10,'Score: '+g1Correct+'/10');}
+let g3Queue=[],g3Current=null,g3Correct=0,g3Wrong=0,g3Active=false,g3Bubbles=[];
+function startG3(){g3Queue=shuffle([...GAME_LETTERS,...GAME_LETTERS,...GAME_LETTERS]);g3Correct=0;g3Wrong=0;g3Active=true;document.getElementById('g3End').classList.remove('show');document.getElementById('g3Feedback').classList.remove('show');document.getElementById('g3Correct').textContent='✅ 0';document.getElementById('g3Wrong').textContent='❌ 0';document.getElementById('g3Fill').style.width='0%';document.getElementById('g3Qnum').textContent='0 / 10';g3Next();}
+function g3Next(){if(!g3Active)return;if(g3Queue.length===0){if(g3Correct>=10){g3EndGame();return;}g3Queue=shuffle([...GAME_LETTERS,...GAME_LETTERS]);}g3Current=g3Queue.pop();document.getElementById('g3Feedback').classList.remove('show');const arena=document.getElementById('g3Arena');arena.querySelectorAll('.pop-bubble').forEach(b=>b.remove());g3Bubbles=[];let rb=document.getElementById('g3ReplayBtn');if(!rb){rb=document.createElement('button');rb.id='g3ReplayBtn';rb.style.cssText='position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:var(--teal);color:#fff;border:none;border-radius:20px;padding:7px 16px;font-family:Plus Jakarta Sans,sans-serif;font-size:.76rem;font-weight:700;cursor:pointer;z-index:10;min-height:38px;';rb.innerHTML='🔊 Hear again';rb.onclick=()=>playSound(g3Current.audio);arena.appendChild(rb);}playSound(g3Current.audio);setTimeout(()=>{if(!g3Active)return;const aW=arena.offsetWidth||300;const aH=(arena.offsetHeight||340)-48;const BS=68;const cols=Math.floor(aW/(BS+8));shuffle([...GAME_LETTERS]).forEach((l,i)=>{const bubble=document.createElement('div');bubble.className='pop-bubble';bubble.textContent=l.g;bubble.dataset.g=l.g;const col=i%cols;const row=Math.floor(i/cols);const x=8+col*(BS+8)+(Math.random()*7-3);const y=32+row*(BS+16)+(Math.random()*7-3);bubble.style.left=Math.max(0,Math.min(x,aW-BS))+'px';bubble.style.top=Math.max(0,Math.min(y,aH-BS))+'px';bubble.onclick=()=>g3Pop(bubble);arena.insertBefore(bubble,rb);const angle=Math.random()*Math.PI*2;const speed=0.26+Math.random()*0.2;g3Bubbles.push({el:bubble,x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-0.1});});g3Animate();},1000);}
+function g3Animate(){const arena=document.getElementById('g3Arena');const aW=arena.offsetWidth||300;const aH=(arena.offsetHeight||340)-52;requestAnimationFrame(()=>{if(!g3Active)return;g3Bubbles.forEach(b=>{if(!b.el.parentNode)return;b.x+=b.vx;b.y+=b.vy;if(b.x<0){b.vx=Math.abs(b.vx);b.x=0;}if(b.x>aW-68){b.vx=-Math.abs(b.vx);b.x=aW-68;}if(b.y<0){b.vy=Math.abs(b.vy);b.y=0;}if(b.y>aH-68){b.vy=-Math.abs(b.vy);b.y=aH-68;}b.el.style.left=b.x+'px';b.el.style.top=b.y+'px';});g3Bubbles=g3Bubbles.filter(b=>b.el.parentNode);if(g3Bubbles.length>0&&g3Active)g3Animate();});}
+function g3Pop(bubble){if(!g3Active)return;document.querySelectorAll('.pop-bubble').forEach(b=>b.onclick=null);const ok=bubble.dataset.g===g3Current.g;const fb=document.getElementById('g3Feedback');if(ok){bubble.classList.add('popped-correct');g3Correct++;fb.textContent=`🎉 ਸ਼ਾਬਾਸ਼! That's ${g3Current.name}!`;fb.className='g-feedback show correct';document.getElementById('g3Correct').textContent='✅ '+g3Correct;const pct=Math.round((g3Correct/10)*100);document.getElementById('g3Fill').style.width=pct+'%';document.getElementById('g3Qnum').textContent=g3Correct+' / 10';if(g3Correct>=10){setTimeout(g3EndGame,1000);}else{setTimeout(g3Next,1200);};}else{bubble.classList.add('popped-wrong');g3Wrong++;document.querySelectorAll('.pop-bubble').forEach(b=>{if(b.dataset.g===g3Current.g)b.classList.add('popped-correct');});fb.textContent=`❌ That was ${g3Current.name} = ${g3Current.g}`;fb.className='g-feedback show wrong';document.getElementById('g3Wrong').textContent='❌ '+g3Wrong;setTimeout(g3Next,1800);}}
+function g3EndGame(){g3Active=false;document.getElementById('g3Arena').querySelectorAll('.pop-bubble').forEach(b=>b.remove());document.getElementById('g3Feedback').classList.remove('show');const pct=Math.round((g3Correct/10)*100);document.getElementById('g3Trophy').textContent=g3Wrong===0?'🏆':pct>=70?'🌟':'💪';document.getElementById('g3Title').textContent=g3Wrong===0?'Perfect! ਸ਼ਾਬਾਸ਼!':pct>=70?'Great work!':'Keep practising!';document.getElementById('g3Score').innerHTML=`You got <span>${g3Correct} / 10</span> correct!`;document.getElementById('g3End').classList.add('show');saveProgress('Game 3: Letter Pop',g3Correct,10,'Score: '+g3Correct+'/10');}
+let g4Seq=[],g4UserSeq=[],g4Round=0,g4Lives=3;
+function startG4(){g4Seq=[];g4UserSeq=[];g4Round=0;g4Lives=3;document.getElementById('g4End').classList.remove('show');document.getElementById('g4Feedback').classList.remove('show');document.getElementById('g4Lives').textContent='❤️❤️❤️';document.getElementById('g4Fill').style.width='0%';document.getElementById('g4Choices').style.display='none';document.getElementById('g4TapSlots').innerHTML='';document.getElementById('g4ShowLetter').textContent='-';g4NewRound();}
+function g4NewRound(){g4Round++;document.getElementById('g4Round').textContent=g4Round+' / 5';document.getElementById('g4Fill').style.width=((g4Round-1)/5*100)+'%';g4Seq.push(GAME_LETTERS[Math.floor(Math.random()*GAME_LETTERS.length)]);g4UserSeq=[];document.getElementById('g4Choices').style.display='none';document.getElementById('g4TapSlots').innerHTML='';document.getElementById('g4Feedback').classList.remove('show');const display=document.getElementById('g4ShowLetter');const phase=document.getElementById('g4Phase');display.textContent='';display.style.fontSize='3rem';phase.textContent='Get ready... '+g4Seq.length+' letter'+(g4Seq.length>1?'s':'')+' to remember!';setTimeout(()=>{display.textContent='3';display.style.color='var(--gold)';setTimeout(()=>{display.textContent='2';setTimeout(()=>{display.textContent='1';setTimeout(()=>{display.textContent='';display.style.fontSize='5rem';phase.textContent='👀 Watch and listen!';g4PlaySequence(0);},700);},700);},700);},500);}
+function g4PlaySequence(idx){if(idx>=g4Seq.length){setTimeout(()=>{document.getElementById('g4ShowLetter').textContent='?';document.getElementById('g4ShowLetter').style.color='#CCC';document.getElementById('g4Phase').textContent='👆 Now tap the letters in order!';const slots=document.getElementById('g4TapSlots');slots.innerHTML='';g4Seq.forEach((_,i)=>{const s=document.createElement('div');s.className='seq-slot';s.id='tslot'+i;slots.appendChild(s);});const choices=document.getElementById('g4Choices');choices.style.display='flex';choices.innerHTML='';GAME_LETTERS.forEach(l=>{const b=document.createElement('button');b.className='choice-btn';b.textContent=l.g;b.dataset.g=l.g;b.onclick=()=>g4Tap(l);choices.appendChild(b);});},800);return;}const letter=g4Seq[idx];const display=document.getElementById('g4ShowLetter');display.textContent='';display.style.color='var(--teal)';setTimeout(()=>{display.textContent=letter.g;display.style.fontSize='5rem';document.getElementById('g4Phase').textContent='👀 '+(idx+1)+' of '+g4Seq.length;setTimeout(()=>playSound(letter.audio),150);setTimeout(()=>{display.textContent='';setTimeout(()=>g4PlaySequence(idx+1),350);},1400);},200);}
+function g4Tap(letter){const pos=g4UserSeq.length;g4UserSeq.push(letter);const slot=document.getElementById('tslot'+pos);if(slot){slot.textContent=letter.g;slot.classList.add('filled');}const expected=g4Seq[pos];if(letter.g!==expected.g){if(slot)slot.classList.add('wrong');g4Lives--;const hearts=['','❤️','❤️❤️','❤️❤️❤️'];const blacks=['','🖤','🖤🖤','🖤🖤🖤'];document.getElementById('g4Lives').textContent=(hearts[g4Lives]||'')+(blacks[3-g4Lives]||'');document.getElementById('g4Feedback').textContent=`❌ The correct letter was ${expected.g} (${expected.name})`;document.getElementById('g4Feedback').className='g-feedback show wrong';document.getElementById('g4Choices').style.display='none';if(g4Lives<=0){setTimeout(g4EndGame,1200);}else{setTimeout(g4NewRound,1800);}return;}if(slot)slot.classList.add('correct');if(g4UserSeq.length===g4Seq.length){document.getElementById('g4Feedback').textContent='🎉 ਸ਼ਾਬਾਸ਼! Perfect sequence!';document.getElementById('g4Feedback').className='g-feedback show correct';document.getElementById('g4Choices').style.display='none';if(g4Round>=5){setTimeout(g4EndGame,1200);}else{setTimeout(g4NewRound,1500);}}}
+function g4EndGame(){document.getElementById('g4Choices').style.display='none';document.getElementById('g4Feedback').classList.remove('show');const won=g4Lives>0&&g4Round>=5;document.getElementById('g4Trophy').textContent=won?'🏆':g4Lives>0?'🌟':'💪';document.getElementById('g4Title').textContent=won?'Amazing memory! ਸ਼ਾਬਾਸ਼!':g4Lives>0?'Great effort!':'Good try!';document.getElementById('g4Score').innerHTML=won?`Completed all <span>5</span> rounds!`:`Reached round <span>${g4Round}</span> — try again!`;document.getElementById('g4End').classList.add('show');saveProgress('Game 4: Sequence Memory',g4Round,5,'Round '+g4Round+', lives: '+g4Lives);}
+function notifyHeight(){window.parent.postMessage({type:'setHeight',height:document.body.scrollHeight},'*');}
+window.addEventListener('load',notifyHeight);window.addEventListener('resize',notifyHeight);
+new MutationObserver(notifyHeight).observe(document.body,{childList:true,subtree:true});
+setInterval(notifyHeight,500);
+</script>
+</body>
+</html>
